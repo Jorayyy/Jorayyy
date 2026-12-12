@@ -160,14 +160,15 @@
   .card img {
     display: block;
     width: auto;
-    height: 64px;
+    height: 72px;
     margin: 0 auto 10px;
     opacity: .92;
+    image-rendering: pixelated;
     transition: opacity .2s, transform .2s;
   }
 
   .card:hover { transform: translateY(-3px); border-color: var(--line-strong); color: var(--text); }
-  .card:hover img { opacity: 1; transform: scale(1.05); }
+  .card:hover img { opacity: 1; }
 
   .card[aria-pressed="true"] {
     color: var(--text);
@@ -221,7 +222,7 @@
     display: block;
     width: 100%;
     height: auto;
-    image-rendering: auto;
+    image-rendering: pixelated;
     touch-action: manipulation;
   }
 
@@ -524,7 +525,7 @@
     btn.dataset.key = key;
     btn.setAttribute("aria-pressed", "false");
     btn.style.setProperty("--tint", SPRITES[key].tint);
-    btn.innerHTML = '<img src="' + SPRITES[key].art + '" alt="" width="52" height="52" /><span>' + SPRITES[key].label + "</span>";
+    btn.innerHTML = '<img src="' + SPRITES[key].art + '" alt="" width="48" height="72" /><span>' + SPRITES[key].label + "</span>";
     btn.addEventListener("click", function () { select(key); beep(660, 0.05); });
     rosterEl.appendChild(btn);
   });
@@ -1119,7 +1120,7 @@
   }
 
   function render() {
-    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingEnabled = false;
     ctx.drawImage(bgCanvas, 0, 0);
     drawClouds();
     drawGround();
@@ -1281,7 +1282,7 @@
   }
 
   function whackRender() {
-    wctx.imageSmoothingEnabled = true;
+    wctx.imageSmoothingEnabled = false;
     wctx.drawImage(bgCanvas, 0, 0);
 
     for (var i = 0; i < whack.holes.length; i++) {
